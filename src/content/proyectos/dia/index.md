@@ -45,7 +45,7 @@ imagenes:
   - src: ./dia_final_05.webp
     formato: completa
     alt: { es: "Contraportada amarilla con el lettering día en negro", en: "Yellow back cover with the día lettering in black" }
-  - src: ./dia_boceto_02_v2.jpg
+  - src: ./dia_boceto_02_v3.webp
     formato: mitad
     fondo: negro
     alt: { es: "Pruebas de la palabra día escrita a tinta sobre papel absorbente", en: "Ink trials of the word día on absorbent paper" }
