@@ -15,7 +15,7 @@ const cuantos = (id: string) => proyectos.filter((p) => p.data.categorias.includ
 ---
 
 <Base idioma={idioma} alterna={rutas.proyectos[otro]} titulo={t.proyectosMenu[idioma]} activo="proyectos">
-  <main class="proyectos" data-modo="cuadricula">
+  <main class="proyectos" data-modo="escalonado">
     <h1 class="visualmente-oculto">{t.proyectosMenu[idioma]}</h1>
 
     <div class="barra aparece">
@@ -37,16 +37,16 @@ const cuantos = (id: string) => proyectos.filter((p) => p.data.categorias.includ
       }
     </ul>
 
-    <!-- Vista: cuadrícula (por defecto) o escalonado, como las categorías de la web A. -->
+    <!-- Vista: escalonado (por defecto desde el 17/12/2026, Elías) o cuadrícula. -->
     <ul class="vistas" aria-label={t.vista[idioma]}>
       <li>
-        <button type="button" data-modo="cuadricula" aria-pressed="true" aria-label={t.cuadricula[idioma]} title={t.cuadricula[idioma]}>
-          <svg viewBox="0 0 13 13" width="13" height="13" aria-hidden="true"><rect x="0.5" y="0.5" width="5" height="5" /><rect x="7.5" y="0.5" width="5" height="5" /><rect x="0.5" y="7.5" width="5" height="5" /><rect x="7.5" y="7.5" width="5" height="5" /></svg>
+        <button type="button" data-modo="escalonado" aria-pressed="true" aria-label={t.escalonado[idioma]} title={t.escalonado[idioma]}>
+          <svg viewBox="0 0 13 13" width="13" height="13" aria-hidden="true"><rect x="0.5" y="0.5" width="5" height="7" /><rect x="7.5" y="5.5" width="5" height="7" /></svg>
         </button>
       </li>
       <li>
-        <button type="button" data-modo="escalonado" aria-pressed="false" aria-label={t.escalonado[idioma]} title={t.escalonado[idioma]}>
-          <svg viewBox="0 0 13 13" width="13" height="13" aria-hidden="true"><rect x="0.5" y="0.5" width="5" height="7" /><rect x="7.5" y="5.5" width="5" height="7" /></svg>
+        <button type="button" data-modo="cuadricula" aria-pressed="false" aria-label={t.cuadricula[idioma]} title={t.cuadricula[idioma]}>
+          <svg viewBox="0 0 13 13" width="13" height="13" aria-hidden="true"><rect x="0.5" y="0.5" width="5" height="5" /><rect x="7.5" y="0.5" width="5" height="5" /><rect x="0.5" y="7.5" width="5" height="5" /><rect x="7.5" y="7.5" width="5" height="5" /></svg>
         </button>
       </li>
     </ul>
@@ -111,24 +111,25 @@ const cuantos = (id: string) => proyectos.filter((p) => p.data.categorias.includ
     }),
   );
 
-  // Vista: se recuerda en este navegador; si no hay nada guardado, cuadrícula.
+  // Vista: se recuerda en este navegador; si no hay nada guardado, escalonado.
+  // La clave cambió a «-v2» al pasar el predeterminado a escalonado, para que nadie se quede en la cuadrícula guardada.
   const hoja = raiz.querySelector<HTMLElement>('.hoja')!;
   const botonesVista = [...raiz.querySelectorAll<HTMLButtonElement>('.vistas [data-modo]')];
   const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function vista(modo: string, animar = true) {
-    if (modo !== 'escalonado') modo = 'cuadricula';
+    if (modo !== 'cuadricula') modo = 'escalonado';
     raiz.dataset.modo = modo;
     botonesVista.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modo === modo)));
     try {
-      localStorage.setItem('vista-proyectos', modo);
+      localStorage.setItem('vista-proyectos-v2', modo);
     } catch {}
     if (animar && !sinMovimiento) hoja.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
   }
 
   botonesVista.forEach((b) => b.addEventListener('click', () => vista(b.dataset.modo!)));
   try {
-    const guardada = localStorage.getItem('vista-proyectos');
+    const guardada = localStorage.getItem('vista-proyectos-v2');
     if (guardada) vista(guardada, false);
   } catch {}
 

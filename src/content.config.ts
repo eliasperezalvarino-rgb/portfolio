@@ -47,6 +47,9 @@ const proyectos = defineCollection({
           // Fondo en el visor. Si no se pone: las fotografías (JPG) salen completas, sin lámina,
           // y los objetos recortados y las dobles páginas (WebP), sobre lámina negra.
           fondo: z.enum(['negro', 'ninguno']).optional(),
+          // Clip corto en bucle, sin sonido (17/12/2026). Ruta en public/, p. ej. /video/debut/x.mp4.
+          // «src» es su fotograma: se ve antes de que cargue y en el índice.
+          clip: z.string().optional(),
           alt: bilingue(),
           pie: bilingue(12).optional(),
         }),

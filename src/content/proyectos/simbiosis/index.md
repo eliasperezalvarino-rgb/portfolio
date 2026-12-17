@@ -1,7 +1,7 @@
 ---
 slug: simbiosis
 titulo: "Simbiosis"
-orden: 5
+orden: 6
 fecha: 2024 # pendiente de confirmar: es la fecha en que se publicó en YouTube (30/07/2024)
 categorias: [direccion-creativa]
 tipo:
