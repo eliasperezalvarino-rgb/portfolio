@@ -30,41 +30,53 @@ showcase: [./hdyfagm_portada.jpg, ./hdyfagm_final_01_v2.webp, ./hdyfagm_final_03
 # Orden del visor: la publicación, las camisetas puestas y, al final, el proceso (Elías, 5/11/2026).
 imagenes:
   - src: ./hdyfagm_final_01_v2.webp
+    fondo: negro
     formato: completa
     alt: { es: "Doble página risográfica naranja con dos elipses de imagen en verde", en: "Orange risograph spread with two green image ellipses" }
   - src: ./hdyfagm_final_02_v2.webp
+    fondo: negro
     formato: mitad
     alt: { es: "Doble página verde con una guitarra en una elipse y texto en negro", en: "Green spread with a guitar in an ellipse and black text" }
   - src: ./hdyfagm_final_03_v2.webp
+    fondo: negro
     formato: mitad
     alt: { es: "Doble página naranja con la frase They're throwing rice and they're clapping for you", en: "Orange spread with the line They're throwing rice and they're clapping for you" }
   - src: ./hdyfagm_final_04.webp
+    fondo: negro
     formato: mitad
     alt: { es: "Doble página verde con una elipse de imagen y la letra de una canción", en: "Green spread with an image ellipse and song lyrics" }
   - src: ./hdyfagm_final_05.webp
+    fondo: negro
     formato: mitad
     alt: { es: "Doble página negra con la letra de una canción y una imagen naranja dentro de un círculo", en: "Black spread with song lyrics and an orange image inside a circle" }
   - src: ./hdyfagm_contexto_01.jpg
+    fondo: negro
     formato: completa
     alt: { es: "Camiseta alley oop tendida sobre hierba alta en penumbra", en: "Alley oop T-shirt lying on tall grass in shadow" }
   - src: ./hdyfagm_contexto_02.jpg
+    fondo: negro
     formato: mitad
     alt: { es: "Chico con camiseta blanca caminando entre hierba oscura", en: "Young man in a white T-shirt walking through dark grass" }
   - src: ./hdyfagm_contexto_03.jpg
+    fondo: negro
     formato: mitad
     alt: { es: "Chico con la camiseta alley oop de pie en un prado", en: "Young man wearing the alley oop T-shirt standing in a meadow" }
   - src: ./hdyfagm_contexto_04.jpg
+    fondo: negro
     formato: completa
     alt: { es: "Chico con camiseta blanca y las manos en la cabeza en un prado al sol", en: "Young man in a white T-shirt, hands on his head, in a sunlit meadow" }
   - src: ./hdyfagm_proceso_01.jpg
+    fondo: negro
     formato: tercio
     alt: { es: "Pantalla de serigrafía con la palabra alley oop en tramado", en: "Screen-printing screen with the word alley oop in halftone" }
     pie: { es: "Pantalla insolada para la camiseta.", en: "Exposed screen for the T-shirt." }
   - src: ./hdyfagm_proceso_02.jpg
+    fondo: negro
     formato: tercio
     alt: { es: "Pulpo de serigrafía con una pantalla en primer plano", en: "Screen-printing carousel press with a screen in the foreground" }
     pie: { es: "Estampando en el pulpo.", en: "Printing on the carousel press." }
   - src: ./hdyfagm_proceso_03.jpg
+    fondo: negro
     formato: tercio
     alt: { es: "Camiseta blanca con la frase Is lilacs still your favorite flower en la espalda", en: "White T-shirt with the line Is lilacs still your favorite flower on the back" }
     pie: { es: "Camisetas recién estampadas.", en: "Freshly printed T-shirts." }
